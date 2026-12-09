@@ -21,7 +21,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 const allowedOrigins = [
-  "https://one-cart-frontend-4bm2.onrender.com",
+  "https://one-cart-0pch.onrender.com",
   "https://one-cart-admin-gtpi.onrender.com",
   ...(process.env.CLIENT_URLS || "")
     .split(",")
