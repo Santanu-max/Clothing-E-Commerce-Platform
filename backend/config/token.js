@@ -34,18 +34,19 @@ export const generateToken1 = async (email) => {
 // also works when the frontend and backend are on different domains.
 // Local development (http://localhost): secure false + sameSite "lax".
 // ---------------------------------------------------------------
-const isProd = () => process.env.NODE_ENV === "production";
+const isProd = process.env.NODE_ENV === "production";
 
 export const cookieOptions = (maxAge) => ({
   httpOnly: true,
-  secure: isProd(),
-  sameSite: isProd() ? "none" : "lax",
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  partitioned: isProd,
   maxAge,
 });
 
-// clearCookie only works if these match the options used to set it
 export const clearCookieOptions = () => ({
   httpOnly: true,
-  secure: isProd(),
-  sameSite: isProd() ? "none" : "lax",
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  partitioned: isProd,
 });

@@ -1,3 +1,4 @@
+
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -38,21 +39,18 @@ const slides = [
     filterValue: "Men",
     subCategories: ["TopWear", "BottomWear"],
   },
-
   {
     image: hero2,
     filterType: "category",
     filterValue: "Women",
     subCategories: ["TopWear", "BottomWear"],
   },
-
   {
     image: hero3,
     filterType: "category",
     filterValue: "Kids",
     subCategories: ["TopWear", "BottomWear"],
   },
-
   {
     image: hero4,
     filterType: "subCategory",
@@ -75,7 +73,7 @@ const HeroSlider = () => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-
+  // Navigate to filtered collection
   const goToCollection = (slide) => {
     if (!slide?.filterType || !slide?.filterValue) {
       return;
@@ -111,6 +109,7 @@ const HeroSlider = () => {
 
   return (
     <div className="relative w-full overflow-hidden">
+
       <Swiper
         modules={[
           Autoplay,
@@ -125,10 +124,14 @@ const HeroSlider = () => {
         slidesPerView={1}
         loop={true}
         speed={700}
+
+        // Responsive navigation
         navigation={{
           nextEl: ".oc-hero-next",
           prevEl: ".oc-hero-prev",
         }}
+
+        // Pagination
         pagination={{
           clickable: true,
           el: ".oc-hero-pagination",
@@ -137,14 +140,20 @@ const HeroSlider = () => {
           bulletActiveClass:
             "!w-[22px] !bg-amber-500",
         }}
+
         wrapperClass="motion-reduce:!transition-none"
+
+        // Keyboard accessibility
         keyboard={{
           enabled: true,
         }}
+
         a11y={{
           prevSlideMessage: "Previous slide",
           nextSlideMessage: "Next slide",
         }}
+
+        // Autoplay
         autoplay={
           prefersReducedMotion
             ? false
@@ -154,15 +163,23 @@ const HeroSlider = () => {
                 pauseOnMouseEnter: true,
               }
         }
+
+        // Autoplay progress
         onAutoplayTimeLeft={(
           _swiper,
           _timeLeft,
           percentage
         ) => setProgress(1 - percentage)}
-        className="w-full h-[220px] sm:h-[340px] md:h-[440px] lg:h-[560px] xl:h-[600px]"
+
+        // Image aspect ratio: 1920 / 807
+        className="w-full aspect-[1920/807]"
       >
+
         {slides.map((slide, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide
+            key={index}
+            className="h-full"
+          >
             <div
               className="relative w-full h-full cursor-pointer"
               role="button"
@@ -181,22 +198,23 @@ const HeroSlider = () => {
                   e.key === " "
                 ) {
                   e.preventDefault();
-
                   goToCollection(slide);
                 }
               }}
             >
+
               {/* Hero Image */}
               <img
                 src={slide.image}
                 alt={
                   slide.title
                     ? slide.title
-                    : `Promotional banner ${
-                        index + 1
-                      }`
+                    : `Promotional banner ${index + 1}`
                 }
-                className="w-full h-full object-cover"
+                width="1920"
+                height="807"
+                decoding="async"
+                className="block h-full w-full cursor-pointer border-0 object-fill"
                 loading={
                   index === 0
                     ? "eager"
@@ -215,6 +233,7 @@ const HeroSlider = () => {
                 slide.subtitle ||
                 slide.ctaText) && (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent sm:bg-gradient-to-r sm:from-black/70 sm:via-black/25 sm:to-transparent">
+
                   <div className="flex h-full flex-col justify-end sm:justify-center px-5 sm:px-10 md:px-16 pb-8 sm:pb-0 max-w-xl">
 
                     {/* Title */}
@@ -237,7 +256,6 @@ const HeroSlider = () => {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-
                           goToCollection(slide);
                         }}
                         className="mt-4 sm:mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 active:scale-95 transition-all duration-200 text-slate-900 font-semibold text-sm sm:text-base px-5 py-2.5 sm:px-6 sm:py-3 shadow-lg shadow-amber-500/20"
@@ -249,12 +267,15 @@ const HeroSlider = () => {
                         </span>
                       </button>
                     )}
+
                   </div>
                 </div>
               )}
+
             </div>
           </SwiperSlide>
         ))}
+
       </Swiper>
 
       {/* Previous Button */}
@@ -309,6 +330,7 @@ const HeroSlider = () => {
           }}
         />
       </div>
+
     </div>
   );
 };
