@@ -22,7 +22,7 @@ app.use(cookieParser());
 
 const allowedOrigins = [
   "https://onecart-sbpx.onrender.com",
-  "https://onecart-admin-x96d.onrender.com",
+  "https://onecart-admin-etgq.onrender.com",
   ...(process.env.CLIENT_URLS || "")
     .split(",")
     .map((url) => url.trim().replace(/\/$/, ""))
